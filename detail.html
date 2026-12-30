@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品详情 · CHICK STEP</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0;600;700;900;1;600&family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{--wine:#8A2B34;--wine-deep:#6B1F27;--wine-soft:#C97A82;--cream:#FBF1DC;--cream-2:#F3E3BE;--gold:#E8B84B;--ink:#4A2E30;--paper:#FFF9EE;--line:#E7D3B0;--muted:#6b5555}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Playfair Display',sans-serif;background:var(--paper);color:var(--ink)}
+a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--wine-deep);padding:12px 26px;border-radius:20px;font-weight:700;font-size:14px;border:none;cursor:pointer;transition:.2s;letter-spacing:1px}
+.btn:hover{background:var(--cream-2)}
+.btn.primary{background:var(--wine);color:#fff}
+.btn.primary:hover{background:var(--wine-deep)}
+
+/* ===== 品牌行 ===== */
+.brand-row{display:flex;align-items:center;justify-content:center;gap:16px;padding:26px 20px 12px;background:var(--cream)}
+.brand-logo{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.brand-name{font-family:'Playfair Display','Noto Serif SC',serif;font-size:32px;font-weight:900;letter-spacing:8px;color:var(--wine-deep)}
+
+/* ===== 顶部导航 ===== */
+.top-bar{background:var(--wine-deep);padding:16px 24px;display:flex;justify-content:center;flex-wrap:wrap;gap:20px 34px;align-items:center;position:sticky;top:0;z-index:50}
+.nav-links{display:flex;gap:34px;flex-wrap:wrap}
+.nav-links a{color:var(--cream);font-weight:700;font-size:14px;letter-spacing:1px;padding:6px 4px}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);text-decoration:underline}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.lang-select{border:1px solid var(--wine-soft);background:var(--paper);color:var(--wine-deep);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer}
+.cart-link{display:flex;align-items:center;gap:6px;background:var(--gold);color:var(--wine-deep);padding:8px 16px;border-radius:24px;font-size:14px;font-weight:700}
+.cart-count{background:#fff;color:var(--wine-deep);border-radius:12px;padding:0 7px;font-size:12px}
+.admin-link{font-size:13px;color:var(--cream-2);text-decoration:underline}
+
+/* ===== 公告条 ===== */
+.announce{background:var(--wine);color:var(--gold);text-align:center;font-size:12px;letter-spacing:1.5px;padding:9px 16px}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:460px;background:linear-gradient(120deg,var(--cream-2),var(--wine-soft) 60%,var(--wine));display:flex;align-items:center;padding:48px 6%;overflow:hidden}
+.hero-overlay{max-width:480px;color:var(--wine-deep)}
+.hero-overlay h1{font-family:'Playfair Display','Noto Serif SC',serif;font-size:40px;line-height:1.25;margin-bottom:16px}
+.hero-overlay p{font-size:14px;line-height:1.7;margin-bottom:22px;color:#5c3a3d}
+.hero-bow{position:absolute;right:16%;top:18%}
+.hero-bow img{width:64px;height:64px;object-fit:contain;display:block}
+.hero-tag{position:absolute;right:8%;top:50%;transform:translateY(-50%);background:var(--paper);border:2px solid var(--wine-soft);border-radius:10px;padding:22px 26px;text-align:center;box-shadow:0 8px 20px rgba(107,31,39,.18);max-width:230px}
+.hero-tag .tag-name{font-family:'Playfair Display','Noto Serif SC',serif;font-style:italic;font-size:22px;color:var(--wine);margin-bottom:6px}
+.hero-tag .tag-note{font-size:12px;color:var(--muted);margin-bottom:10px}
+.hero-tag .tag-brand{font-size:11px;letter-spacing:2px;color:var(--wine-soft)}
+
+/* ===== 跑马灯 ===== */
+.marquee{background:var(--cream-2);padding:12px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;animation:scroll 20s linear infinite}
+.marquee-track span{margin:0 18px;font-weight:700;letter-spacing:2px;color:var(--wine)}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== 系列卡片 ===== */
+.collections{background:var(--paper);padding:56px 20px}
+.collections h2{text-align:center;font-family:'Playfair Display','Noto Serif SC',serif;font-size:32px;color:var(--wine-deep);margin-bottom:10px;letter-spacing:2px}
+.collections .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:36px}
+.col-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.col-card{background:#fff;padding:14px;border-radius:10px;text-align:center;transition:.25s}
+.col-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(107,31,39,.14)}
+.col-frame{height:220px;border-radius:8px;overflow:hidden;background:var(--cream);margin-bottom:16px}
+.col-frame img{width:100%;height:100%;object-fit:cover}
+.col-card h4{font-family:'Playfair Display','Noto Serif SC',serif;font-size:17px;color:var(--wine-deep);margin-bottom:6px;letter-spacing:1px}
+.col-card .region{font-size:12px;color:var(--wine-soft);letter-spacing:1px}
+.col-card p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.col-card .price{font-weight:700;color:var(--wine);margin-top:8px;display:block}
+.col-card.frame1{border:3px dotted var(--gold)}
+.col-card.frame2{border:3px solid var(--wine)}
+.col-card.frame3{border:3px dashed var(--wine-soft)}
+
+/* ===== 通用区块 ===== */
+.section{padding:50px 0}
+.section-title{font-family:'Playfair Display','Noto Serif SC',serif;font-size:32px;color:var(--wine-deep);margin-bottom:8px;letter-spacing:1px}
+.section-sub{color:var(--muted);margin-bottom:30px;font-size:15px}
+.promise{background:var(--wine-deep);color:var(--cream);border-radius:28px;padding:44px;margin:40px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.promise h4{font-family:'Playfair Display','Noto Serif SC',serif;font-size:20px;margin-bottom:8px;color:var(--gold)}
+.promise p{font-size:14px;line-height:1.7;color:#eedfc6}
+
+/* ===== 产品详情 ===== */
+.breadcrumb{padding:26px 0 0;font-size:13px;color:var(--wine-soft)}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding:26px 0 60px}
+.detail-img{background:var(--cream);border-radius:28px;overflow:hidden;aspect-ratio:1/1}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+.info .region{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--wine-soft)}
+.info h1{font-family:'Playfair Display','Noto Serif SC',serif;font-size:38px;color:var(--wine-deep);margin:10px 0}
+.info .price{font-size:28px;font-weight:700;color:var(--wine)}
+.info .price small{font-size:13px;color:var(--wine-soft);font-weight:400;margin-left:8px}
+.info .desc{margin:22px 0;font-size:15px;line-height:1.9;color:var(--muted)}
+.opt-label{font-weight:600;margin:20px 0 10px;font-size:15px}
+.sizes{display:flex;flex-wrap:wrap;gap:10px}
+.size-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-size:15px;cursor:pointer;color:var(--ink)}
+.size-btn.active{border-color:var(--wine);background:var(--wine);color:#fff}
+.qty-row{display:flex;align-items:center;gap:14px;margin:22px 0}
+.qty-box{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.qty-box button{width:38px;height:42px;border:none;background:var(--cream);font-size:18px;cursor:pointer;color:var(--wine-deep)}
+.qty-box input{width:52px;text-align:center;border:none;font-size:16px}
+.features{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.features h3{font-family:'Playfair Display','Noto Serif SC',serif;color:var(--wine-deep);margin-bottom:16px;font-size:19px}
+.features li{list-style:none;padding:10px 0 10px 26px;position:relative;font-size:14px;line-height:1.7;border-bottom:1px dashed var(--line)}
+.features li:last-child{border-bottom:none}
+.features li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700}
+.strip{display:flex;gap:22px;overflow-x:auto;padding-bottom:16px}
+.strip .col-card{min-width:230px;flex:0 0 230px}
+
+/* ===== 关于我们 ===== */
+.page-head{padding:56px 0 20px;text-align:center}
+.page-head h1{font-family:'Playfair Display','Noto Serif SC',serif;font-size:44px;color:var(--wine-deep)}
+.page-head p{max-width:640px;margin:18px auto 0;font-size:16px;line-height:1.8;color:var(--muted)}
+.designers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:30px 0}
+.d-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden}
+.d-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:var(--gold)}
+.d-card .avatar{font-size:40px;margin-bottom:14px}
+.d-card .region{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--wine-soft)}
+.d-card h3{font-family:'Playfair Display','Noto Serif SC',serif;font-size:22px;color:var(--wine-deep);margin:8px 0 14px}
+.d-card p{font-size:14px;line-height:1.8;color:var(--muted)}
+.chick-band{background:var(--wine-deep);color:var(--cream);border-radius:28px;padding:48px;margin:30px 0;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.chick-band .big img{width:120px;height:120px;object-fit:contain;display:block}
+.chick-band h2{font-family:'Playfair Display','Noto Serif SC',serif;font-size:28px;color:var(--gold);margin-bottom:14px}
+.chick-band p{font-size:15px;line-height:1.9;color:#eedfc6}
+.philosophy{padding:30px 0 60px;display:grid;gap:18px}
+.philosophy .row{background:var(--cream);border-left:4px solid var(--wine);border-radius:16px;padding:24px 28px}
+.philosophy h3{font-family:'Playfair Display','Noto Serif SC',serif;color:var(--wine-deep);margin-bottom:8px;font-size:19px}
+.philosophy p{font-size:15px;line-height:1.8;color:var(--muted)}
+
+/* ===== 包装 ===== */
+.pack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;padding:36px 0}
+.pack-card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.pack-visual{height:220px;display:flex;align-items:center;justify-content:center;font-size:72px;background:var(--cream-2)}
+.pack-body{padding:28px}
+.pack-body .tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--wine-soft)}
+.pack-body h3{font-family:'Playfair Display','Noto Serif SC',serif;font-size:23px;color:var(--wine-deep);margin:8px 0 10px}
+.pack-body p{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:16px}
+.pack-meta{display:flex;flex-wrap:wrap;gap:10px}
+.pack-meta span{font-size:12px;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:6px 12px;color:var(--wine-deep)}
+.note{background:var(--cream);border-radius:22px;padding:30px 34px;margin:10px 0 60px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.note .ico{font-size:46px}
+.note h3{font-family:'Playfair Display','Noto Serif SC',serif;color:var(--wine-deep);margin-bottom:8px}
+.note p{font-size:14px;line-height:1.8;color:var(--muted)}
+
+/* ===== 灵感 ===== */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:50px 0}
+.board:nth-child(even) .board-img{order:2}
+.board-img{border-radius:28px;overflow:hidden;aspect-ratio:1/1;background:var(--cream)}
+.board-img img{width:100%;height:100%;object-fit:cover}
+.board-text .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--wine-soft)}
+.board-text h2{font-family:'Playfair Display','Noto Serif SC',serif;font-size:34px;color:var(--wine-deep);margin:10px 0 16px}
+.board-text p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:8px 14px;font-size:13px;color:var(--wine-deep)}
+.quote{background:var(--wine-deep);color:var(--cream);border-radius:28px;padding:44px;text-align:center;margin:20px 0 60px}
+.quote h2{font-family:'Playfair Display','Noto Serif SC',serif;font-size:28px;color:var(--gold);margin-bottom:12px}
+.quote p{font-size:15px;line-height:1.8;color:#eedfc6;max-width:620px;margin:0 auto}
+
+/* ===== 购物车 ===== */
+.cart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;padding-bottom:60px}
+.items{display:flex;flex-direction:column;gap:18px}
+.cart-item{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center}
+.cart-item img{width:110px;height:110px;border-radius:16px;object-fit:cover;background:var(--cream)}
+.ci-info .region{font-size:12px;color:var(--wine-soft)}
+.ci-info h3{font-family:'Playfair Display','Noto Serif SC',serif;font-size:19px;color:var(--wine-deep);margin:4px 0}
+.ci-meta{font-size:13px;color:var(--muted);margin-top:4px}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.line-total{font-weight:700;color:var(--wine)}
+.remove{font-size:12px;color:var(--wine-soft);cursor:pointer;background:none;border:none;text-decoration:underline}
+.remove:hover{color:var(--wine)}
+.summary{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;height:fit-content}
+.summary h3{font-family:'Playfair Display','Noto Serif SC',serif;font-size:22px;color:var(--wine-deep);margin-bottom:20px}
+.sum-row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px;color:var(--muted)}
+.sum-row.total{border-top:1px dashed var(--line);padding-top:16px;font-weight:700;font-size:18px;color:var(--wine-deep)}
+.form{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.form label{font-size:13px;font-weight:600;color:var(--wine-deep)}
+.form input,.form textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;font-family:inherit;background:var(--paper)}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--wine)}
+.btn.full{width:100%}
+.empty{text-align:center;padding:70px 20px;background:#fff;border:1px dashed var(--line);border-radius:26px}
+.empty .big{font-size:64px;margin-bottom:16px}
+.empty h2{font-family:'Playfair Display','Noto Serif SC',serif;color:var(--wine-deep);margin-bottom:10px}
+.empty p{color:var(--muted);margin-bottom:24px}
+.success{background:var(--cream);border-radius:26px;padding:44px;text-align:center}
+.success .big img{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 14px}
+.success h2{font-family:'Playfair Display','Noto Serif SC',serif;color:var(--wine-deep);margin-bottom:10px}
+.success p{color:var(--muted);margin-bottom:22px}
+
+/* ===== 后台 ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:30px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.stat .label{font-size:13px;color:var(--wine-soft);letter-spacing:1px}
+.stat .num{font-family:'Playfair Display','Noto Serif SC',serif;font-size:32px;font-weight:700;color:var(--wine-deep);margin-top:8px}
+.order-list{display:flex;flex-direction:column;gap:20px;padding-bottom:60px}
+.order{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.order-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:22px 26px;background:var(--cream)}
+.order-head .oid{font-family:'Playfair Display','Noto Serif SC',serif;font-weight:700;color:var(--wine-deep);font-size:18px}
+.order-head .odate{font-size:13px;color:var(--muted)}
+.badge{font-size:12px;padding:5px 12px;border-radius:14px;font-weight:600}
+.badge.pending{background:#FDEECB;color:#9A6B12}
+.badge.shipped{background:#DCEBEF;color:#1F6B7A}
+.badge.delivered{background:#E2EFD9;color:#3E7A2E}
+.order-head .spacer{margin-left:auto}
+.cust{padding:16px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:14px;color:var(--muted);border-bottom:1px dashed var(--line)}
+.cust b{color:var(--wine-deep);display:block;font-size:12px;margin-bottom:2px}
+.order-items{padding:16px 26px}
+.o-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px;border-bottom:1px dotted var(--line)}
+.o-item:last-child{border-bottom:none}
+.o-item .nm{font-weight:500}
+.o-item .meta{font-size:12px;color:var(--muted);margin-left:8px}
+.o-item .pr{font-weight:600;color:var(--wine)}
+.order-foot{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:var(--cream)}
+.order-foot .total{font-weight:700;font-size:18px;color:var(--wine-deep)}
+.actions{display:flex;gap:10px}
+.actions button{border:1.5px solid var(--wine);background:#fff;color:var(--wine);border-radius:18px;padding:8px 16px;font-size:13px;cursor:pointer}
+.actions button.primary{background:var(--wine);color:#fff}
+.actions button.danger{border-color:var(--wine-soft);color:var(--wine-soft)}
+
+/* ===== 页脚 ===== */
+.site-footer{background:var(--cream-2);color:var(--wine-deep);padding:44px 56px 20px;margin-top:40px}
+.footer-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:48px;align-items:start;max-width:1280px;margin:0 auto}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand .brand-logo{width:52px;height:52px;font-size:26px}
+.footer-brand span{font-family:'Playfair Display','Noto Serif SC',serif;font-weight:900;font-size:18px;letter-spacing:3px}
+.footer-col h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;color:var(--wine)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
+.footer-col ul li a:hover{text-decoration:underline}
+.newsletter-form input[type="email"]{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--wine-deep);margin-bottom:14px;outline:none;font-family:inherit}
+.newsletter-form button{width:100%;background:var(--wine);color:#fff;border:none;border-radius:8px;padding:11px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.newsletter-form button:hover{background:var(--wine-deep)}
+.footer-bottom{margin:36px auto 0;max-width:1280px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--wine-deep);color:#fff;padding:14px 26px;border-radius:26px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.toast.show{opacity:1}
+@media(max-width:900px){
+  .col-grid{grid-template-columns:repeat(2,1fr)}
+  .regions,.promise,.designers{grid-template-columns:1fr}
+  .detail,.cart-layout,.board{grid-template-columns:1fr}
+  .board:nth-child(even) .board-img{order:0}
+  .hero{min-height:380px}
+  .hero-tag{position:static;transform:none;margin-top:24px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .col-grid,.pack-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .brand-name{font-size:24px;letter-spacing:5px}
+  .hero-overlay h1{font-size:28px}
+  .nav-right{margin-left:0;width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="brand-row">
+  <div class="brand-logo"><img src="assets/chick.png" alt="CHICK STEP chick"></div>
+  <span class="brand-name">CHICK STEP</span>
+</div>
+<header class="top-bar">
+  <nav class="nav-links">
+    <a href="index.html" data-nav="home" data-i18n="nav_home"></a>
+    <a href="products.html" data-nav="products" data-i18n="nav_prod"></a>
+    <a href="about.html" data-nav="about" data-i18n="nav_about"></a>
+    <a href="packaging.html" data-nav="packaging" data-i18n="nav_pack"></a>
+    <a href="inspiration.html" data-nav="inspiration" data-i18n="nav_insp"></a>
+    <a href="cart.html" data-nav="cart" data-i18n="nav_cart"></a>
+  </nav>
+  <div class="nav-right">
+    <select class="lang-select" id="langSwitch"></select>
+    <a href="cart.html" class="cart-link">🛒 <span class="cart-count" id="cartCount">0</span></a>
+  </div>
+</header>
+<div class="announce" data-i18n="announce"></div>
+
+<main>
+<section class="view" id="view-product"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="brand-logo"><img src="assets/chick.png" alt="CHICK STEP chick"></div>
+      <span>CHICK STEP</span>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_shop"></h4>
+      <ul>
+        <li><a href="index.html" data-i18n="nav_home"></a></li>
+        <li><a href="products.html" data-i18n="nav_prod"></a></li>
+        <li><a href="about.html" data-i18n="nav_about"></a></li>
+        <li><a href="packaging.html" data-i18n="nav_pack"></a></li>
+        <li><a href="inspiration.html" data-i18n="nav_insp"></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_connect"></h4>
+      <ul>
+        <li><a href="cart.html" data-i18n="nav_cart"></a></li>
+        <li><a href="mailto:hello@chickstep.com">hello@chickstep.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_news"></h4>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" data-i18n-ph="newsletter_ph" placeholder="">
+        <button type="submit" data-i18n="subscribe"></button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer_slogan"></span>
+    <span>© 2026 CHICK STEP · <span data-i18n="footer_copy"></span></span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const SIZES=['35','36','37','38','39','40','41'];
+const PRODUCTS=[
+{id:0,img:'assets/shoe1.jpg',region:'MY',price:169,
+ name:{zh:'海屿雨林',en:'Rainforest Breeze',ms:'Bayu Hutan'},
+ desc:{zh:'专为马来西亚热带雨林气候设计，蓝白条纹复刻南洋海岛浪花意象，轻盈夹脚款式，湿热天气清爽不闷脚。逛街、去海边、市集闲逛都自在，是南洋日常的氛围感拖鞋。',en:"Designed for Malaysia's rainforest climate. Blue-and-white stripes echo island waves; a light thong silhouette that stays cool and fresh in humid heat. Made for markets, beaches and easy strolls.",ms:'Direka untuk iklim hutan hujan Malaysia. Jalur biru-putih mengikut ombak pulau; model jepit kaki yang ringan dan segar dalam cuaca lembap. Sesuai untuk pasar, pantai dan jalan-jalan santai.'},
+ features:{zh:['轻薄透气，热带气候不易闷汗','软弹软垫，长时间行走不累脚','方头修饰脚型，搭配裙装、短裤都合适','轻便好收纳，海边出游、短途出行方便'],en:['Light and breathable, avoids sweat in the tropics','Soft cushioned footbed, easy on long walks','Square toe flatters the foot, pairs with dresses and shorts','Compact and packable for trips and getaways'],ms:['Nipis dan bernafas, elak berpeluh di tropika','Tapak empuk, selesa untuk jalan lama','Hujung kaki segi empat, padan dengan gaun dan seluar pendek','Ringan dan mudah dibawa untuk bercuti']}},
+{id:1,img:'assets/shoe2.jpg',region:'CN',price:199,
+ name:{zh:'青竹星芒',en:'Bamboo Star',ms:'Bintang Bambu'},
+ desc:{zh:'适配国内温润南方气候，国风竹叶刺绣，清雅柔和。春夏多雨、日常通勤上学，厚底可以隔开地面潮气，兼顾国风美感与实穿性。',en:"Made for China's mild southern climate, with delicate bamboo-leaf embroidery. The platform lifts you away from damp pavements on rainy days, blending oriental elegance with everyday practicality.",ms:'Sesuai untuk iklim selatan China yang sederhana, dengan sulaman daun buluh yang halus. Tapak platform mengelak kaki daripada lapan lembap, menggabungkan keanggunan timur dengan kepraktisan harian.'},
+ features:{zh:['透气鞋面，温暖湿润天气不易闷脚','增高厚底，隔绝地面潮气','立体竹叶刺绣，东方雅致设计','防滑纹路鞋底，雨天走路更稳'],en:['Breathable upper for warm, humid days','Raised platform seals out ground moisture','3D bamboo embroidery, refined oriental detail','Anti-slip tread for steadier walks in rain'],ms:['Bahagian atas bernafas untuk cuaca panas lembap','Tapak tinggi elak kelembapan tanah','Sulaman buluh timbul, hiasan timur yang halus','Tapak anti-gelincir untuk hujan']}},
+{id:2,img:'assets/shoe3.jpg',region:'CN',price:219,
+ name:{zh:'墨竹山海',en:'Ink Bamboo Ridge',ms:'Bambu Dakwat'},
+ desc:{zh:'国风墨竹设计，适配国内四季多变的南方气候。深绿沉稳耐看，厚底隔绝水汽，居家、校园、外出都合适，把山水诗意穿在脚上。',en:"Ink-wash bamboo design for China's changeable southern seasons. A deep green that wears well, with a platform that keeps moisture out — at home, on campus or out and about, poetry on your feet.",ms:'Reka bentuk buluh dakwat untuk musim selatan China yang berubah-ubah. Warna hijau pekat yang tahan lama, tapak tinggi elak lembapan — di rumah, di kampus atau keluar, keindahan alam di kaki anda.'},
+ features:{zh:['撞色墨竹刺绣，国风辨识度高','厚底防滑，应对潮湿地面','宽松鞋床，脚感松弛','耐脏配色，日常打理简单'],en:['Contrasting ink-bamboo embroidery, unmistakable oriental look','Non-slip platform for damp floors','Roomy footbed for a relaxed feel','Stain-resistant tone, easy to care for'],ms:['Sulaman buluh dakwat kontras, gaya timur yang tersendiri','Tapak anti-gelincir untuk lapan lembap','Tapak luas, rasa selesa longgar','Warna tahan kotor, mudah dijaga']}},
+{id:3,img:'assets/shoe4.jpg',region:'MY',price:179,
+ name:{zh:'桃溪南洋',en:'Peach Straits',ms:'Selaku Pic'},
+ desc:{zh:'马来西亚热带雨林专属款，浅绿条纹搭配温柔粉带，清新柔和。热带高温环境透气清爽，适合槟城、马六甲这类小城漫步，温柔少女感。',en:'A Malaysia rainforest exclusive: soft green stripes with a gentle pink strap. Breathable in the heat, perfect for wandering heritage towns like Penang and Melaka — a sweet, feminine touch.',ms:'Eksklusif hutan hujan Malaysia: jalur hijau muda dengan tali merah jambu lembut. Bernafas dalam panas, sesuai untuk bandar warisan seperti Pulau Pinang dan Melaka — gaya lembut dan feminin.'},
+ features:{zh:['细带夹脚设计，通风散热，适合湿热天气','软垫鞋床，久走市集、老街不酸痛','清新条纹配色，日常穿搭适配度高','质地轻盈，沾水快干'],en:['Thong strap lets air circulate in humid heat','Cushioned footbed for long market and old-town walks','Fresh stripes pair beautifully with everyday outfits','Lightweight and quick-drying after water'],ms:['Tali jepit mengalirkan udara dalam cuaca panas lembap','Tapak empuk untuk jalan lama di pasar dan bandar lama','Jalur segar padan dengan pakaian harian','Ringan dan cepat kering selepas basah']}},
+{id:4,img:'assets/shoe5.jpg',region:'HK',price:259,
+ name:{zh:'港风夕叙',en:'Harbour Dusk',ms:'Senja Pelabuhan'},
+ desc:{zh:'香港城市街巷设计，适配都市通勤气候。室内冷气足、户外闷热，可室内外切换。复古扭结低跟，逛街、下午茶、小店打卡优雅又舒适。',en:"Cut for Hong Kong's street-and-aircon rhythm. A retro twist on a low block heel that moves from streets to cafés in comfort — elegant for shopping, tea breaks and photo stops.",ms:'Direka mengikut irama jalanan dan penyaman udara Hong Kong. Tumit rendah retro yang selesa dari jalan ke kafe — anggun untuk membeli-belah, minum petang dan berfoto.'},
+ features:{zh:['低粗跟设计，城市长距离逛街稳而不累','绒面拼接质感，适配商场冷气环境','复古方头，港风简约高级','版型精致，搭配裙装、阔腿裤都出彩'],en:['Low block heel, stable for long city walks','Suede-panel texture, suited to mall air-con','Retro square toe, refined Hong Kong style','Tailored look that shines with dresses or wide-leg pants'],ms:['Tumit rendah blok, stabil untuk jalan bandar lama','Tekstur gabungan suede, sesuai dalam pusat beli-belah','Hujung kaki segi empat retro, gaya Hong Kong yang halus','Potongan kemas, padan dengan gaun dan seluar lebar']}},
+{id:5,img:'assets/shoe6.jpg',region:'HK',price:249,
+ name:{zh:'港岛云柔',en:'Island Cloud',ms:'Awan Pulau'},
+ desc:{zh:'香港都市简约款，奶白柔和色调，适配城市多场景切换。商场、街道、咖啡店来回走动，兼顾优雅和舒适，清爽百搭。',en:'A minimalist Hong Kong city style in soft cream. Moves easily between malls, streets and cafés — clean, versatile, and comfortable enough for all-day wear.',ms:'Gaya minimalis bandar Hong Kong dalam warna krim lembut. Sesuai untuk pusat beli-belah, jalan dan kafe — bersih, serba boleh dan selesa sepanjang hari.'},
+ features:{zh:['柔和奶白，干净百搭，适配城市各类穿搭','软面扭结鞋面，不磨脚','稳当低粗跟，适合城市短途步行','简约低调，通勤、休闲都合适'],en:['Soft cream, clean and versatile for city outfits','Soft twisted upper that won’t rub','Steady low heel for short city trips','Understated design for commute or leisure'],ms:['Krim lembut, bersih dan serba boleh untuk pakaian bandar','Bahagian atas lembut bersimpul, tidak melecet','Tumit rendah stabil untuk jalan dekat bandar','Reka bentuk tenang untuk kerja atau santai']}}
+];
+const REGION={MY:{zh:'马来西亚 · 雨林',en:'Malaysia · Rainforest',ms:'Malaysia · Hutan'},CN:{zh:'中国 · 山水',en:'China · Landscape',ms:'China · Alam'},HK:{zh:'香港 · 都市',en:'Hong Kong · City',ms:'Hong Kong · Bandar'}};
+const CUR={zh:{sym:'¥',rate:1,label:'CNY'},en:{sym:'HK$',rate:1.08,label:'HKD'},ms:{sym:'RM',rate:0.61,label:'MYR'}};
+
+/* ==================== 多语言文案 ==================== */
+const UI={
+nav_home:{zh:'首页',en:'Home',ms:'Laman'},nav_prod:{zh:'产品',en:'Products',ms:'Produk'},nav_about:{zh:'关于我们',en:'About Us',ms:'Tentang Kami'},
+nav_pack:{zh:'包装系列',en:'Packaging',ms:'Bungkusan'},nav_insp:{zh:'灵感',en:'Inspiration',ms:'Inspirasi'},
+nav_cart:{zh:'购物车',en:'Cart',ms:'Troli'},nav_admin:{zh:'后台',en:'Admin',ms:'Admin'},
+announce:{zh:'全场免运费 · 三语三币随心切换',en:'Free shipping · 3 languages & currencies',ms:'Penghantaran percuma · 3 bahasa & mata wang'},
+hero_title:{zh:'为现代女生\n做一双好看又好穿的鞋',en:'Shoes that look great\nand feel even better',ms:'Kasut cantik\nyang selesa dipakai'},
+hero_sub:{zh:'三位来自马来西亚、中国、香港的女设计师，把各自城市的气候与审美，缝进每一双鞋里。不妥协时尚，也不委屈脚感。',en:'Three female designers from Malaysia, China and Hong Kong bring their local climate and taste into every pair. No compromise on style, no sacrifice on comfort.',ms:'Tiga pereka wanita dari Malaysia, China dan Hong Kong membawa iklim dan cita rasa tempatan ke setiap pasang. Gaya tetap, selesa tetap.'},
+hero_cta:{zh:'浏览系列 →',en:'Shop the Collection →',ms:'Lihat Koleksi →'},
+hero_tag_name:{zh:'雨林限定',en:'Rainforest Edit',ms:'Edisi Hutan'},
+hero_tag_note:{zh:'条纹 · 厚底 · 扭结',en:'Stripes · Platform · Twist',ms:'Jalur · Tapak · Simpulan'},
+hero_tag_brand:{zh:'小鸡步 · 夏日系列',en:'CHICK STEP · Summer Edit',ms:'CHICK STEP · Edisi Panas'},
+marquee:{zh:['🐥 CHICK STEP','现代女性时尚','好看又好穿','三种城市节奏','自在往前走'],en:['🐥 CHICK STEP','Modern Women’s Fashion','Great Looking, Great Feeling','Three City Rhythms','Walk Freely'],ms:['🐥 CHICK STEP','Fesyen Wanita Moden','Cantik & Selesa','Tiga Rentak Bandar','Berjalan Bebas']},
+shop_title:{zh:'本季系列',en:'The Collection',ms:'Koleksi'},
+shop_sub:{zh:'六种气质，三种生活场景，总有一双属于你。',en:'Six styles, three lifestyles — find the pair that fits you.',ms:'Enam gaya, tiga gaya hidup — cari yang sesuai untuk anda.'},
+rec_title:{zh:'你可能也喜欢',en:'You May Also Like',ms:'Anda Mungkin Suka'},
+rec_sub:{zh:'搭配同一气候与场景的其他款式。',en:'Other picks for the same climate and scene.',ms:'Pilihan lain untuk iklim dan suasana yang sama.'},
+footer_slogan:{zh:'自在往前走，就是属于你的时尚。',en:'Walk freely — that is your kind of fashion.',ms:'Berjalan bebas — itulah fesyen anda.'},
+footer_shop:{zh:'浏览',en:'Shop',ms:'Kedai'},footer_connect:{zh:'联系',en:'Connect',ms:'Sambung'},footer_news:{zh:'订阅新品',en:'Newsletter',ms:'Berita'},
+newsletter_ph:{zh:'输入邮箱订阅新品',en:'Email for new arrivals',ms:'E-mel untuk produk baharu'},subscribe:{zh:'订阅',en:'Subscribe',ms:'Langganan'},
+footer_copy:{zh:'现代女性的时尚拖鞋品牌',en:"Modern women's footwear brand",ms:'Jenama kasut wanita moden'},
+promise_1_t:{zh:'透气自在',en:'Breezy Comfort',ms:'Selesa Bernafas'},promise_1_d:{zh:'从湿热雨林到潮湿南方，鞋面优先考虑透气与快干。',en:'From humid rainforests to damp southern towns, breathability and quick-dry come first.',ms:'Dari hutan lembap ke bandar selatan yang lembap, kebolehan bernafas didahulukan.'},
+promise_2_t:{zh:'东方雅致',en:'Oriental Elegance',ms:'Keanggunan Timur'},promise_2_d:{zh:'竹叶、山海纹样不是复古枷锁，而是现代女生的日常审美。',en:'Bamboo and mountain motifs are not vintage rules — they are modern everyday style.',ms:'Motif buluh dan gunung bukan peraturan lama — ia adalah gaya harian moden.'},
+promise_3_t:{zh:'都市精致',en:'City Refinement',ms:'Kehalusan Bandar'},promise_3_d:{zh:'低调耐看的低跟与扭结，适配街巷、商场与咖啡店之间的切换。',en:'Understated low heels and twists that move between streets, malls and cafés.',ms:'Tumit rendah dan simpulan yang tenang, sesuai untuk jalan, pusat beli-belah dan kafe.'},
+select_size:{zh:'选择鞋码 (EU)',en:'Select size (EU)',ms:'Pilih saiz (EU)'},qty:{zh:'数量',en:'Qty',ms:'Kuantiti'},
+add_cart:{zh:'加入购物车',en:'Add to Cart',ms:'Tambah ke Troli'},features_title:{zh:'产品特点',en:'Highlights',ms:'Ciri-ciri'},
+related_title:{zh:'你可能也喜欢',en:'You May Also Like',ms:'Anda Mungkin Suka'},added:{zh:'已加入购物车 🐥',en:'Added to cart 🐥',ms:'Dimasukkan ke troli 🐥'},pick_size:{zh:'请先选择鞋码',en:'Please choose a size first',ms:'Sila pilih saiz dahulu'},
+about_title:{zh:'关于我们',en:'About Us',ms:'Tentang Kami'},
+about_intro:{zh:'我们是三位想法截然不同的女生设计师，分别来自马来西亚、中国、香港。生长在不一样的气候环境，每天经历不一样的日常，也慢慢长出了不一样的审美，却抱着同一个念头相遇：现代女性，不该在好看和好穿之间做取舍。',en:'We are three female designers with very different mindsets, from Malaysia, China and Hong Kong. Raised under different climates and daily rhythms, we developed different tastes — yet met over one belief: modern women should not have to choose between looking good and feeling comfortable.',ms:'Kami tiga pereka wanita dengan pemikiran berbeza, dari Malaysia, China dan Hong Kong. Dibesarkan dalam iklim dan rutin harian berbeza, kami mengembangkan cita rasa berbeza — tetapi berkongsi satu kepercayaan: wanita moden tidak perlu memilih antara cantik dan selesa.'},
+d1_region:{zh:'马来西亚 · 雨林设计师',en:'Malaysia · Rainforest Designer',ms:'Malaysia · Pereka Hutan'},d1_name:{zh:'雨林里的自在派',en:'The Easygoing Tropicalist',ms:'Penyantai Tropika'},
+d1_body:{zh:'常年生活在热带雨林气候里，熟悉持续高温、潮湿闷热的天气，习惯穿梭热闹市集、海边步道。在她的设计里，优先考虑透气、轻盈、快干。她觉得时尚首先是自在，鞋子不能成为负担，要跟着女生吹风、散步、出游，清爽无拘束。',en:'Living year-round in a hot, humid rainforest climate, she knows bustling markets and beach walks by heart. Breathability, lightness and quick-dry come first in her work. To her, fashion starts with ease: shoes should never be a burden, but go along for the breeze, the walks and the trips.',ms:'Hidup sepanjang tahun dalam iklim hutan panas lembap, dia biasa dengan pasar ramai dan jalan pantai. Keutamaan rekaannya: bernafas, ringan dan cepat kering. Baginya, fesyen bermula dengan keselesaan: kasut tidak seharusnya membebani, tetapi mengikut bersama angin, jalanan dan percutian.'},
+d2_region:{zh:'中国 · 山水设计师',en:'China · Landscape Designer',ms:'China · Pereka Alam'},d2_name:{zh:'山水间的平衡派',en:'The Balanced Classicist',ms:'Penyederhana Klasik'},
+d2_body:{zh:'偏爱自然山水带来的温柔力量。她留意南方多雨潮湿的天气，地面容易返潮，日常上学、出门经常忽晴忽雨。所以她的设计更看重平衡感：厚底隔开潮气、防滑鞋底应对湿滑路面，再把竹叶、山海纹样揉进鞋面。国风不是复古的枷锁，是属于现代女生的雅致时尚。',en:'She loves the quiet strength of nature and landscapes. Watching the wet, rainy south, where pavements stay damp and weather turns between sun and shower, she designs for balance: platforms seal out moisture, anti-slip soles handle wet floors, while bamboo and mountain motifs live on the upper. Oriental style is not a vintage cage — it is refined, everyday fashion for modern women.',ms:'Dia menyukai kekuatan tenang alam dan landskap. Memerhati selatan yang basah dan hujan, di mana lapan lembap dan cuaca berubah antara panas dan renyai, mereka reka untuk keseimbangan: tapak tinggi elak lembapan, tapak anti-gelincir untuk lapan basah, motif buluh dan gunung di bahagian atas. Gaya timur bukan sangkar lama — ia fesyen halus harian untuk wanita moden.'},
+d3_region:{zh:'香港 · 都市设计师',en:'Hong Kong · City Designer',ms:'Hong Kong · Pereka Bandar'},d3_name:{zh:'街巷里的精致派',en:'The Urban Refiner',ms:'Penyempurna Bandar'},
+d3_body:{zh:'长期在密集的都市街巷生活。城市里户外闷热、商场室内冷气充足，女生常常要在街道、店铺、咖啡店之间不停切换。她不喜欢浮夸的设计，追求低调耐看的精致感。扭结、柔和方头、稳当低跟，是她的偏好。不需要很高的跟，却自带优雅质感，适合逛街、约会、短途通勤。',en:'She lives in dense city streets, where it is hot outside and cold inside malls, and women move constantly between streets, shops and cafés. She avoids flashy design, seeking understated, lasting refinement: twists, soft square toes, steady low heels. No towering heel, but an elegant feel that fits shopping, dates and short commutes.',ms:'Dia tinggal di jalanan bandar yang padat: panas di luar, sejuk di dalam pusat beli-belah, dan wanita sentiasa bergerak antara jalan, kedai dan kafe. Dia mengelak reka bentuk mencolok, mencari kehalusan tenang yang tahan lama: simpulan, hujung kaki lembut, tumit rendah stabil. Tiada tumit tinggi, tetapi rasa anggun untuk membeli-belah, janji temu dan perjalanan pendek.'},
+chick_title:{zh:'小鸡 Logo 的由来',en:'Why the Chick Logo',ms:'Kenapa Logo Anak Ayam'},
+chick_body:{zh:'小鸡代表新生、勇敢、不受固化标签束缚。它小小的，却有自己的节奏，不迎合刻板的审美标准。我们发现很多女生买鞋总会妥协：选舒服的，常常不够时髦；选好看的，又磨脚难走。我们不想再制造这种两难。',en:'The chick stands for new beginnings, courage and freedom from fixed labels. Small, it keeps its own rhythm and does not cater to rigid beauty standards. We noticed many women compromise when buying shoes: comfortable pairs often look dull, pretty ones rub and hurt. We want to end that trade-off.',ms:'Anak ayam melambangkan permulaan baru, keberanian dan bebas daripada label tetap. Kecil tetapi ada rentaknya sendiri, tidak menyesuaikan diri dengan piawaian kecantikan yang kaku. Kami perasan ramai wanita bertolak ansur: kasut selesa sering membosankan, kasut cantik melecet dan sakit. Kami mahu akshi dilema itu.'},
+ph1_t:{zh:'我们不定义“女生该穿什么样的鞋”',en:'We do not define what women “should” wear',ms:'Kami tidak menentukan apa wanita “patut” pakai'},
+ph1_d:{zh:'你可以是爱往海边跑、偏爱清爽休闲的女孩；可以是喜欢清雅国风、偏爱自然氛围感的女孩；也可以是穿梭城市、追求低调精致的都市女孩。',en:'You can be the girl who runs to the beach in easy casuals, the one who loves refined oriental style and a natural mood, or the city girl after understated refinement.',ms:'Anda boleh jadi gadis yang suka pantai dalam pakaian santai, yang suka gaya timur halus dan suasana semula jadi, atau gadis bandar yang mencari kehalusan tenang.'},
+ph2_t:{zh:'时尚融入日常',en:'Fashion woven into everyday life',ms:'Fesyen dalam kehidupan harian'},
+ph2_d:{zh:'每一双鞋，都顺着不同地域的气候、不同生活场景去构思。我们希望时尚不是遥不可及的装饰，而是融入日常的一部分，让每一位现代女生都能找到契合自己风格、适配自己节奏的鞋。',en:'Every pair is conceived around a region’s climate and a way of life. Fashion should not be a distant ornament — it should be part of everyday, so every modern woman can find shoes that match her style and her pace.',ms:'Setiap pasang dirangka mengikut iklim dan cara hidup sesuatu tempat. Fesyen tidak seharusnya hiasan jauh — ia sebahagian daripada harian, supaya setiap wanita moden dapat mencari kasut yang padan dengan gaya dan rentaknya.'},
+ph3_t:{zh:'自在往前走，就是你的时尚',en:'Walk freely — that is your fashion',ms:'Berjalan bebas — itulah fesyen anda'},
+ph3_d:{zh:'我们坚持多元的审美，接纳女生的多面。不用固定一种风格，不用勉强自己迎合别人眼里的好看。穿上喜欢的鞋子，自在往前走，就是属于你的时尚。',en:'We stand for diverse taste and accept every side of a woman. No fixed style, no need to force yourself into someone else’s idea of pretty. Put on the shoes you love and walk freely forward — that is your fashion.',ms:'Kami menyokong cita rasa pelbagai dan menerima setiap sisi wanita. Tiada gaya tetap, tidak perlu memaksa diri mengubah idea orang lain tentang cantik. Pakai kasut yang anda suka dan berjalan bebas — itulah fesyen anda.'},
+pack_title:{zh:'包装系列',en:'Packaging Series',ms:'Siri Bungkusan'},
+pack_sub:{zh:'从鞋盒到手提袋，每一处细节都延续酒红与奶黄的品牌温度，收到鞋的那一刻就有仪式感。',en:'From shoe box to tote bag, every detail carries the brand’s wine-red and cream warmth — unboxing feels like a ritual.',ms:'Dari kotak kasut hingga beg jinjing, setiap butiran membawa kehangatan warna wain dan krim kami — membuka bungkusan terasa seperti satu ritual.'},
+note_t:{zh:'可持续小细节',en:'Small sustainable touches',ms:'Sentuhan lestari kecil'},
+note_d:{zh:'纸盒采用可回收纸张，填充物为再生纸浆；购物袋可重复使用，随鞋附赠一张小鸡卡片，写下你今天的心情。',en:'Boxes use recyclable paper and recycled-paper pulp fill; the tote is reusable, and every pair arrives with a chick card to note your mood.',ms:'Kotak menggunakan kertas boleh kitar semula dengan isi pulpa kitar semula; beg boleh digunakan semula, setiap pasang disertai kad anak ayam untuk menulis suasana hati anda.'},
+insp_title:{zh:'设计灵感',en:'Design Inspiration',ms:'Inspirasi Reka Bentuk'},
+insp_sub:{zh:'三个地域，三种气候，三种生活节奏 —— 鞋子的灵感，来自我们每天脚下的真实生活。',en:'Three regions, three climates, three rhythms of life — our shoes are inspired by the real life under our feet every day.',ms:'Tiga wilayah, tiga iklim, tiga rentak hidup — kasut kami diinspirasikan oleh kehidupan sebenar di bawah kaki setiap hari.'},
+quote_t:{zh:'一双鞋，跟着你去生活',en:'One pair, ready for your life',ms:'Satu pasang, sedia untuk hidup anda'},
+quote_d:{zh:'我们不从秀场找灵感，而从海边的风、巷口的雨、街市的灯火里找。时尚落在脚上，首先要舒服、要自在。',en:'We find inspiration not on runways, but in the sea breeze, the rain on alleys and the lights of the market. Fashion on the feet must first be comfortable and free.',ms:'Kami cari inspirasi bukan di pentas fesyen, tetapi dalam angin pantai, hujan di lorong dan lampu pasar. Fesyen di kaki mesti dahulu selesa dan bebas.'},
+cart_title:{zh:'购物车',en:'Your Cart',ms:'Troli Anda'},
+empty_title:{zh:'购物车还是空的',en:'Your cart is empty',ms:'Troli anda kosong'},empty_d:{zh:'去挑一双好看又好穿的鞋吧。',en:'Go pick a pair that looks great and feels good.',ms:'Pilih pasang kasut yang cantik dan selesa.'},empty_cta:{zh:'去逛逛系列',en:'Browse the Collection',ms:'Lihat Koleksi'},
+size:{zh:'鞋码',en:'Size',ms:'Saiz'},subtotal:{zh:'商品小计',en:'Subtotal',ms:'Subjumlah'},shipping:{zh:'配送费',en:'Shipping',ms:'Penghantaran'},free:{zh:'免运费',en:'Free',ms:'Percuma'},total:{zh:'合计',en:'Total',ms:'Jumlah'},
+c_name:{zh:'收件人姓名',en:'Recipient name',ms:'Nama penerima'},c_phone:{zh:'联系电话',en:'Phone',ms:'Telefon'},c_addr:{zh:'收货地址',en:'Shipping address',ms:'Alamat penghantaran'},
+place_order:{zh:'提交订单并付款',en:'Place Order & Pay',ms:'Hantar Pesanan & Bayar'},
+success_t:{zh:'下单成功！🐥',en:'Order placed! 🐥',ms:'Pesanan dihantar! 🐥'},
+success_d:{zh:'我们已收到你的订单，会尽快为你安排发货。可在后台查看订单状态。',en:'We have received your order and will ship it soon. Track its status in the admin panel.',ms:'Kami telah menerima pesanan anda dan akan menghantarnya tidak lama lagi. Semak status di panel admin.'},
+continue:{zh:'继续逛逛',en:'Keep Shopping',ms:'Beli-belah lagi'},fill_form:{zh:'请填写完整收货信息',en:'Please fill in your delivery details',ms:'Sila lengkapkan maklumat penghantaran'},remove:{zh:'移除',en:'Remove',ms:'Buang'},
+admin_title:{zh:'订单后台',en:'Order Admin',ms:'Admin Pesanan'},admin_sub:{zh:'查看顾客下单、付款记录与订单状态。',en:'View customer orders, payments and status.',ms:'Lihat pesanan, bayaran dan status pelanggan.'},
+stat_orders:{zh:'总订单数',en:'Total Orders',ms:'Jumlah Pesanan'},stat_revenue:{zh:'总营业额',en:'Total Revenue',ms:'Jumlah Hasil'},stat_pending:{zh:'待处理订单',en:'Pending Orders',ms:'Pesanan Belum Diproses'},
+empty_t:{zh:'还没有订单',en:'No orders yet',ms:'Belum ada pesanan'},empty_d:{zh:'顾客下单后，会在这里显示。',en:'Customer orders will appear here.',ms:'Pesanan pelanggan akan dipaparkan di sini.'},
+cust_name:{zh:'收件人',en:'Recipient',ms:'Penerima'},cust_phone:{zh:'电话',en:'Phone',ms:'Telefon'},cust_addr:{zh:'地址',en:'Address',ms:'Alamat'},
+next:{zh:'标记发货',en:'Mark Shipped',ms:'Tanda Dihantar'},done:{zh:'标记送达',en:'Mark Delivered',ms:'Tanda Diterima'},del:{zh:'删除',en:'Delete',ms:'Padam'}
+};
+
+/* ==================== 状态与工具 ==================== */
+const store={
+  get lang(){return localStorage.getItem('cs_lang')||'zh';},
+  set lang(v){localStorage.setItem('cs_lang',v);},
+  get cart(){try{return JSON.parse(localStorage.getItem('cs_cart'))||[]}catch(e){return[]}},
+  set cart(v){localStorage.setItem('cs_cart',JSON.stringify(v));},
+  get orders(){try{return JSON.parse(localStorage.getItem('cs_orders'))||[]}catch(e){return[]}},
+  set orders(v){localStorage.setItem('cs_orders',JSON.stringify(v));}
+};
+function t(k){const v=UI[k];return v?(v[store.lang]||v.zh):k;}
+function tp(o){return o[store.lang]||o.zh;}
+function fmt(base){const c=CUR[store.lang];return c.sym+(base*c.rate).toFixed(2);}
+function cartCount(){return store.cart.reduce((a,i)=>a+i.qty,0);}
+function prod(id){return PRODUCTS.find(p=>p.id===id);}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800);}
+
+
+const PACKS=[
+{icon:'📦',tag:{zh:'马来西亚款',en:'Malaysia',ms:'Malaysia'},name:{zh:'雨林条纹鞋盒',en:'Rainforest Stripe Box',ms:'Kotak Jalur Hutan'},
+ desc:{zh:'蓝白条纹外盒搭配奶黄内衬，鞋内铺一层防潮薄纸，呼应海岛与市集的轻快节奏。',en:'A blue-and-white striped box with cream lining and moisture-proof tissue, echoing the light rhythm of islands and markets.',ms:'Kotak berjalur biru putih dengan lapisan krim dan tisu kalis lembap, mengikut irama ringan pulau dan pasar.'},
+ meta:{zh:['可回收纸盒','防潮薄纸','条纹印刷'],en:['Recyclable box','Moisture tissue','Stripe print'],ms:['Kotak kitar semula','Tisu kalis lembap','Cetakan jalur']}},
+{icon:'🎋',tag:{zh:'中国款',en:'China',ms:'China'},name:{zh:'竹影压纹纸盒',en:'Bamboo Relief Box',ms:'Kotak Relief Bambu'},
+ desc:{zh:'墨绿盒身压印竹叶暗纹，打开是米白鞋托，把东方山水的含蓄收进一只盒子里。',en:'A deep green box embossed with subtle bamboo leaves, opening to a cream shoe tray — understated oriental landscape in one box.',ms:'Kotak hijau pekat tertekan daun buluh halus, dibuka dengan dulang kasut krim — landskap timur yang tenang dalam satu kotak.'},
+ meta:{zh:['压纹工艺','米白鞋托','竹叶纹样'],en:['Embossed finish','Cream tray','Bamboo motif'],ms:['Kesan timbul','Dulang krim','Motif buluh']}},
+{icon:'🎀',tag:{zh:'香港款',en:'Hong Kong',ms:'Hong Kong'},name:{zh:'酒红扭结礼盒',en:'Wine Twist Gift Box',ms:'Kotak Hadiah Simpulan Wain'},
+ desc:{zh:'酒红礼盒配金色扭结缎带，附赠一只绒面收纳袋，适合约会、送礼与节庆场合。',en:'A wine-red gift box with a gold twisted ribbon and a suede pouch, made for dates, gifts and celebrations.',ms:'Kotak hadiah merah wain dengan reben simpulan emas dan beg kain suede, untuk janji temu, hadiah dan sambutan.'},
+ meta:{zh:['缎带扭结','绒面收纳袋','精致礼盒'],en:['Ribbon twist','Suede pouch','Gift-ready box'],ms:['Reben simpulan','Beg suede','Kotak hadiah']}},
+{icon:'👜',tag:{zh:'通用款',en:'All styles',ms:'Semua gaya'},name:{zh:'奶黄帆布托特袋',en:'Cream Canvas Tote',ms:'Beg Kanvas Krim'},
+ desc:{zh:'奶黄色帆布托特，印小鸡 Logo 与简约线条，买鞋即可加购，日常买菜、上学、逛街都能再利用。',en:'A cream canvas tote printed with the chick logo and simple line art, add-on at checkout — reused for groceries, campus and shopping.',ms:'Beg kanvas krim dicetak logo anak ayam dan garisan ringkas, boleh ditambah semasa bayar — diguna semula untuk barang dapur, kampus dan membeli-belah.'},
+ meta:{zh:['帆布面料','可重复使用','小鸡印花'],en:['Canvas fabric','Reusable','Chick print'],ms:['Kain kanvas','Boleh guna semula','Cetakan anak ayam']}}
+];
+
+const BOARDS=[
+{img:'assets/shoe1.jpg',kicker:{zh:'马来西亚 · 热带雨林',en:'Malaysia · Rainforest',ms:'Malaysia · Hutan Hujan'},
+ title:{zh:'海风、条纹与市集',en:'Sea Breeze, Stripes & Markets',ms:'Angin Laut, Jalur & Pasar'},
+ body:{zh:'常年高温多雨，空气里都是湿气。我们想要一双能通风、快干、轻盈的鞋，穿去海边散步、逛老街区，走路时像踩在微风里。蓝白条纹取自海浪与云朵，配色干净清爽。',en:'Year-round heat and rain hang in the air. We wanted breathable, quick-drying, light shoes for beach walks and old-town strolls, as easy as a breeze. Blue-and-white stripes take after waves and clouds, clean and fresh.',ms:'Panas dan hujan sepanjang tahun memenuhi udara. Kami mahu kasut bernafas, cepat kering dan ringan untuk jalan pantai dan bandar lama, semudah angin sepoi. Jalur biru putih mengikut ombak dan awan, bersih dan segar.'},
+ chips:{zh:['透气快干','轻盈夹脚','海岛条纹','松弛自在'],en:['Breathable','Quick-dry','Island stripes','Relaxed ease'],ms:['Bernafas','Cepat kering','Jalur pulau','Santai']}},
+{img:'assets/shoe2.jpg',kicker:{zh:'中国 · 山水南方',en:'China · Southern Landscape',ms:'China · Alam Selatan'},
+ title:{zh:'竹叶、厚底与雨天',en:'Bamboo, Platforms & Rainy Days',ms:'Bambu, Tapak Tinggi & Hujan'},
+ body:{zh:'南方春夏多雨，地面常常返潮。设计上用厚底隔开潮气，防滑纹路应对湿滑路面；纹样从竹叶、山水中提取，把含蓄的东方意境放到现代日常鞋款上，雅致但不老气。',en:'The south rains through spring and summer, leaving damp pavements. Platforms lift away moisture, anti-slip tread handles wet floors; motifs draw from bamboo and landscapes, bringing understated oriental mood into modern everyday shoes — refined, not dated.',ms:'Selatan hujan sepanjang musim bunga dan panas, lapan lembap. Tapak tinggi elak kelembapan, tapak anti-gelincir untuk lapan basah; motif diambil daripada buluh dan landskap, membawa suasana timur tenang ke kasut moden harian — halus, bukan lama.'},
+ chips:{zh:['国风刺绣','厚底防潮','防滑纹路','清雅东方'],en:['Oriental embroidery','Moisture-proof platform','Anti-slip tread','Quiet oriental'],ms:['Sulaman timur','Tapak elak lembap','Anti-gelincir','Timur tenang']}},
+{img:'assets/shoe5.jpg',kicker:{zh:'香港 · 都市街巷',en:'Hong Kong · City Streets',ms:'Hong Kong · Jalan Bandar'},
+ title:{zh:'扭结、低跟与通勤节奏',en:'Twists, Low Heels & Commute Rhythm',ms:'Simpulan, Tumit Rendah & Rentak Kerja'},
+ body:{zh:'城市里户外闷热、商场冷气足，女生一天要在街道、店铺、咖啡店之间切换。我们做低调耐看的低粗跟，方头与扭结增加细节，不夸张却有质感，逛街、约会、短途通勤都稳当舒适。',en:'Hot outside, cold inside malls; women switch between streets, shops and cafés all day. We design understated low block heels, with square toes and twists for detail — not flashy, but textured, steady and comfortable for shopping, dates and short commutes.',ms:'Panas di luar, sejuk dalam pusat beli-belah; wanita beralih antara jalan, kedai dan kafe sepanjang hari. Kami reka tumit rendah blok yang tenang, hujung kaki segi empat dan simpulan untuk detail — tidak mencolok, tetapi bertekstur, stabil dan selesa.'},
+ chips:{zh:['都市精致','低粗跟稳走','扭结细节','室内外切换'],en:['City refinement','Steady low heel','Twist detail','Indoor-outdoor'],ms:['Kehalusan bandar','Tumit stabil','Detail simpulan','Dalam-luar']}}
+];
+
+const STATUS={pending:{zh:'待处理',en:'Pending',ms:'Belum Diproses'},shipped:{zh:'已发货',en:'Shipped',ms:'Dihantar'},delivered:{zh:'已送达',en:'Delivered',ms:'Diterima'}};
+
+function fmtDate(iso){const d=new Date(iso);return d.toLocaleString(store.lang==='zh'?'zh-CN':store.lang==='ms'?'ms-MY':'en-GB',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+
+
+/* 语言与导航静态填充 */
+function renderLangSelect(){
+  const sel=document.getElementById('langSwitch');
+  const opts=[['zh','中文'],['en','EN'],['ms','BM']];
+  sel.innerHTML=opts.map(o=>`<option value="${o[0]}" ${store.lang===o[0]?'selected':''}>${o[1]} · ${CUR[o[0]].label}</option>`).join('');
+  sel.onchange=()=>{store.lang=sel.value;applyI18n();pageInit();};
+}
+function applyI18n(){
+  document.documentElement.lang=store.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+}
+function bindActive(nav){
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===nav));
+}
+
+
+function cardHTML(p,i){
+  const FRAME=['frame1','frame2','frame3'];
+  return `<a class="col-card ${FRAME[i%3]}" href="detail.html?id=${p.id}">
+    <div class="col-frame"><img src="${p.img}" alt="${tp(p.name)}"></div>
+    <span class="region">${REGION[p.region][store.lang]||REGION[p.region].zh}</span>
+    <h4>${tp(p.name)}</h4>
+    <span class="price">${fmt(p.price)}</span>
+  </a>`;
+}
+let pSize=null,pQty=1;
+function renderProduct(id){
+  const p=prod(+id)||PRODUCTS[0];
+  pSize=null;pQty=1;
+  document.getElementById('view-product').innerHTML=`
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">${t('nav_home')}</a> / ${tp(p.name)}</p>
+    <div class="detail">
+      <div class="detail-img"><img src="${p.img}" alt="${tp(p.name)}"></div>
+      <div class="info">
+        <span class="region">${REGION[p.region][store.lang]||REGION[p.region].zh}</span>
+        <h1>${tp(p.name)}</h1>
+        <p class="price">${fmt(p.price)} <small>${CUR[store.lang].label}</small></p>
+        <p class="desc">${tp(p.desc)}</p>
+        <p class="opt-label">${t('select_size')}</p>
+        <div class="sizes" id="sizeBox">${SIZES.map(s=>`<button class="size-btn" data-size="${s}">${s}</button>`).join('')}</div>
+        <div class="qty-row">
+          <p class="opt-label" style="margin:0">${t('qty')}</p>
+          <div class="qty-box"><button id="minus">−</button><input id="qtyInput" value="1" readonly><button id="plus">+</button></div>
+        </div>
+        <button class="btn primary full" id="addBtn">${t('add_cart')}</button>
+        <div class="features"><h3>${t('features_title')}</h3><ul>${(p.features[store.lang]||p.features.zh).map(f=>`<li>${f}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+    <section class="collections" style="padding-bottom:60px">
+      <h2 style="font-size:26px">${t('related_title')}</h2>
+      <div class="strip" style="margin-top:24px">${PRODUCTS.filter(x=>x.id!==p.id).map((x,i)=>cardHTML(x,i)).join('')}</div>
+    </section>
+  </div>`;
+  document.querySelectorAll('#sizeBox .size-btn').forEach(b=>b.onclick=()=>{
+    pSize=b.dataset.size;
+    document.querySelectorAll('#sizeBox .size-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  });
+  document.getElementById('plus').onclick=()=>{pQty=Math.min(9,pQty+1);document.getElementById('qtyInput').value=pQty;};
+  document.getElementById('minus').onclick=()=>{pQty=Math.max(1,pQty-1);document.getElementById('qtyInput').value=pQty;};
+  document.getElementById('addBtn').onclick=()=>{
+    if(!pSize){toast(t('pick_size'));return;}
+    const cart=store.cart;const ex=cart.find(i=>i.id===p.id&&i.size===pSize);
+    if(ex)ex.qty+=pQty;else cart.push({id:p.id,size:pSize,qty:pQty});
+    store.cart=cart;document.getElementById('cartCount').textContent=cartCount();
+    toast(t('added'));
+  };
+}
+function pageInit(){
+  const q=new URLSearchParams(location.search).get('id');
+  renderProduct(q);
+}
+
+renderLangSelect();applyI18n();pageInit();
+document.getElementById('cartCount').textContent=cartCount();
+</script>
+</body>
+</html>
